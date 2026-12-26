@@ -14,6 +14,7 @@ let badCount = 0, goodCount = 0, latest = null;
 let smoothedGood = null, smoothedBad = null;
 let alertSent = false, lastStretchAt = 0, stretchTimer = null;
 let currentNotification = null;
+let pendingPostureNotification = false;
 const STRETCH_MS = 40 * 60 * 1000;
 
 function status(message, state="") {
@@ -34,6 +35,21 @@ function updateNotificationUI() {
   const badge = $("notificationBadge");
   const statusText = $("notificationStatus");
   const button = $("enableNotifications");
+
+  if (window.postureDesktop?.isDesktop) {
+    const enabled = localStorage.getItem("posture-assistant-notifications") === "on";
+    badge.className = enabled ? "badge live" : "badge";
+    badge.innerHTML = enabled
+      ? '<span class="badge-dot"></span>Разрешены'
+      : '<span class="badge-dot"></span>Не включены';
+    statusText.textContent = enabled
+      ? "Системные уведомления Windows включены."
+      : "Нажмите кнопку, чтобы разрешить приложению показывать системные уведомления Windows.";
+    button.textContent = enabled ? "Уведомления включены" : "Включить уведомления";
+    button.disabled = enabled;
+    return;
+  }
+
   if (!("Notification" in window)) {
     badge.className = "badge error";
     badge.innerHTML = '<span class="badge-dot"></span>Недоступны';
@@ -63,7 +79,17 @@ function updateNotificationUI() {
     button.disabled = false;
   }
 }
-function sendNotification(title, body, tag) {
+async function sendNotification(title, body, tag) {
+  if (window.postureDesktop?.isDesktop) {
+    if (localStorage.getItem("posture-assistant-notifications") !== "on") return false;
+    try {
+      return await window.postureDesktop.showNotification({ title, body, tag });
+    } catch (e) {
+      console.warn("Не удалось показать системное уведомление Windows:", e);
+      return false;
+    }
+  }
+
   if (!("Notification" in window) || Notification.permission !== "granted") {
     return false;
   }
@@ -95,6 +121,14 @@ function sendNotification(title, body, tag) {
   }
 }
 async function enableNotifications() {
+  if (window.postureDesktop?.isDesktop) {
+    localStorage.setItem("posture-assistant-notifications", "on");
+    updateNotificationUI();
+    await sendNotification("Уведомления включены", "Теперь приложение может показывать системные подсказки Windows.", "notifications-test");
+    await sendPendingPostureNotification();
+    return;
+  }
+
   if (!("Notification" in window)) return updateNotificationUI();
   try {
     await Notification.requestPermission();
@@ -102,11 +136,24 @@ async function enableNotifications() {
     console.warn("Не удалось запросить разрешение уведомлений:", e);
   }
   updateNotificationUI();
+  await sendPendingPostureNotification();
 }
-function checkStretchReminder() {
+async function sendPendingPostureNotification() {
+  if (!pendingPostureNotification || !running) return;
+  const sent = await sendNotification(
+    "Проверьте положение тела",
+    "Модель несколько раз подряд определила класс «Плохая осанка». Возможно, стоит проверить позу.",
+    "posture-alert"
+  );
+  if (sent) {
+    alertSent = true;
+    pendingPostureNotification = false;
+  }
+}
+async function checkStretchReminder() {
   if (!running || !$("stretchToggle").checked || !lastStretchAt) return;
   if (Date.now() - lastStretchAt >= STRETCH_MS) {
-    sendNotification("Пора немного размяться", "Сделайте небольшую паузу, смените положение и мягко разомнитесь.", "posture-stretch-reminder");
+    await sendNotification("Пора немного размяться", "Сделайте небольшую паузу, смените положение и мягко разомнитесь.", "posture-stretch-reminder");
     lastStretchAt = Date.now();
   }
 }
@@ -115,7 +162,7 @@ function normalizeLabel(label) {
 }
 async function loadModel() {
   if (model) return;
-  if (!window.tmPose) throw new Error("Не загрузилась библиотека модели. Проверь интернет и обнови страницу.");
+  if (!window.tmPose) throw new Error("Не загрузилась библиотека модели. Проверьте подключение к интернету и обновите приложение.");
   modelStatus("Загружаем модель");
   // Keep the model local until validation succeeds. A failed check must not
   // leave a partially initialized model that makes the next click behave differently.
@@ -123,7 +170,7 @@ async function loadModel() {
   const labels = loadedModel.getClassLabels ? loadedModel.getClassLabels() : null;
   if (labels && (!labels.some(label => normalizeLabel(label) === normalizeLabel(GOOD)) ||
                  !labels.some(label => normalizeLabel(label) === normalizeLabel(BAD)))) {
-    throw new Error("Названия классов в модели не совпадают с ожидаемыми. Проверь классы в Teachable Machine.");
+    throw new Error("Названия классов в модели не совпадают с ожидаемыми. Проверьте названия классов в Teachable Machine.");
   }
   model = loadedModel;
   modelStatus("Модель загружена", "live");
@@ -154,7 +201,7 @@ async function start() {
     canvas.hidden = true; $("placeholder").hidden = false; $("liveLabel").hidden = true;
     if (stretchTimer) clearInterval(stretchTimer); stretchTimer = null;
     status(e.message || "Не удалось запустить камеру или модель.","error");
-    modelStatus("Ошибка","error"); result("neutral","Не удалось запустить",(e && e.message) ? e.message : "Проверьте разрешение камеры и подключение к интернету.");
+    modelStatus("Ошибка","error"); result("neutral","Не удалось запустить",(e && e.message) ? e.message : "Проверьте разрешение на использование камеры и подключение к интернету.");
   }
 }
 function stop() {
@@ -258,6 +305,9 @@ function showPredictions(predictions) {
 
     // Повторно разрешаем уведомление только после пяти
     // последовательных уверенных определений хорошей осанки.
+    if (goodCount >= REQUIRED_GOOD) {
+      pendingPostureNotification = false;
+    }
     if (alertSent && goodCount >= REQUIRED_GOOD) {
       alertSent = false;
       goodCount = 0;
@@ -289,14 +339,18 @@ function showPredictions(predictions) {
   if (badCount >= REQUIRED_BAD) {
     $("warning").hidden = false;
 
-    if (!alertSent) {
+    if (!alertSent && !pendingPostureNotification) {
+      pendingPostureNotification = true;
       sendNotification(
         "Проверьте положение тела",
         "Модель несколько раз подряд определила класс «Плохая осанка». Возможно, стоит проверить позу.",
         "posture-alert"
-      );
-
-      alertSent = true;
+      ).then(sent => {
+        if (sent) {
+          alertSent = true;
+          pendingPostureNotification = false;
+        }
+      });
     }
   }
 }
