@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f8f5ed">
 <meta name="description" content="Ассистент осанки с распознаванием позы и напоминаниями на основе Google Teachable Machine.">
 <title>Ассистент осанки</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./style.css">
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8.3/dist/teachablemachine-pose.min.js"></script>
 </head>
@@ -16,7 +16,7 @@
   <header class="hero">
     <div class="eyebrow"><span class="eyebrow-dot"></span> УМНЫЕ НАПОМИНАНИЯ ОБ ОСАНКЕ</div>
     <h1>Ассистент <span>осанки</span></h1>
-    <p class="intro">Модель, обученная в Google Teachable Machine, анализирует изображение с веб-камеры и помогает вовремя обратить внимание на положение тела. Запустите отслеживание и разрешите уведомления, чтобы получать подсказки, когда это возможно.</p>
+    <p class="intro">Модель, обученная в Google Teachable Machine, анализирует изображение с веб-камеры и помогает вовремя обратить внимание на положение тела. Запустите отслеживание и включите системные уведомления, чтобы получать подсказки, даже когда окно приложения свёрнуто.</p>
   </header>
 
   <div class="workspace">
@@ -67,7 +67,7 @@
       <span id="notificationBadge" class="badge"><span class="badge-dot"></span>Не настроены</span>
     </div>
     <div class="notification-content">
-      <div class="notification-copy"><p>Разрешите браузеру отправлять уведомления, чтобы получать системные подсказки, пока приложение работает.</p><p class="small-note">Если перейти на другую вкладку, браузер может ограничить работу приложения. Отслеживание в фоне зависит от браузера и энергосбережения; после закрытия страницы оно прекращается.</p><p id="notificationStatus" class="small-note">Разрешение на системные уведомления ещё не запрошено.</p></div>
+      <div class="notification-copy"><p>Включите системные уведомления Windows, чтобы получать подсказки, пока приложение работает.</p><p class="small-note">В настольной версии анализ продолжается при свёрнутом окне. Если закрыть приложение или перевести ноутбук в спящий режим, анализ остановится.</p><p id="notificationStatus" class="small-note">Разрешение на системные уведомления ещё не запрошено.</p></div>
       <div class="notification-actions"><button id="enableNotifications" class="button button-secondary">Включить уведомления</button><label class="toggle-row" for="stretchToggle"><input id="stretchToggle" type="checkbox" checked><span class="toggle-ui"></span><span>Напоминать размяться каждые 40 минут</span></label></div>
     </div>
   </section>
@@ -75,10 +75,10 @@
   <section class="how-section" aria-labelledby="how-heading">
     <div class="section-kicker">БЫСТРЫЙ СТАРТ</div><h2 id="how-heading">Как начать</h2>
     <div class="steps-grid">
-      <article class="step"><span class="step-number">01</span><h3>Разрешите доступ к камере</h3><p>Нажмите «Начать отслеживание» — браузер спросит разрешение. Камера нужна, чтобы модель видела положение тела.</p></article>
-      <article class="step"><span class="step-number">02</span><h3>Включите уведомления</h3><p>Разрешите системные уведомления. Их показ зависит от настроек устройства и браузера.</p></article>
+      <article class="step"><span class="step-number">01</span><h3>Разрешите доступ к камере</h3><p>Нажмите «Начать отслеживание» и подтвердите запрос приложения на доступ к камере.</p></article>
+      <article class="step"><span class="step-number">02</span><h3>Включите уведомления</h3><p>Нажмите «Включить уведомления», чтобы разрешить приложению показывать уведомления Windows.</p></article>
       <article class="step"><span class="step-number">03</span><h3>Сядьте ровно</h3><p>Модель обучена различать «правильную осанку» и «плохую осанку» по положению корпуса на кадре.</p></article>
-      <article class="step"><span class="step-number">04</span><h3>Продолжайте заниматься делами</h3><p>Можно переключиться на другую вкладку, пока страница открыта. Но браузер может ограничить фоновую работу, поэтому периодически проверяйте, что отслеживание продолжается.</p></article>
+      <article class="step"><span class="step-number">04</span><h3>Продолжайте заниматься делами</h3><p>Можно свернуть окно приложения или переключиться на другую программу. Анализ продолжится, пока приложение запущено и ноутбук не находится в спящем режиме.</p></article>
     </div>
   </section>
 
@@ -88,6 +88,6 @@
     <div class="footer-bottom"><span>Ассистент осанки</span><span>Учебный проект · Машинное обучение</span></div>
   </footer>
 </main>
-<script type="module" src="/app.js"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
