@@ -11,7 +11,7 @@ if (process.platform === "win32") {
 
 function installPermissionHandlers() {
   session.defaultSession.setPermissionRequestHandler(async (webContents, permission, callback, details) => {
-    if (permission !== "media") {
+    if (permission !== "media" || !webContents.getURL().startsWith("file://")) {
       callback(false);
       return;
     }
