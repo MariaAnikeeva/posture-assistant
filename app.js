@@ -105,7 +105,7 @@ async function sendNotification(title, body, tag) {
     const notification = new Notification(title, {
       body,
       tag,
-      icon: "/favicon.svg",
+      icon: new URL("./favicon.svg", window.location.href).toString(),
       renotify: true
     });
 
@@ -153,8 +153,8 @@ async function sendPendingPostureNotification() {
 async function checkStretchReminder() {
   if (!running || !$("stretchToggle").checked || !lastStretchAt) return;
   if (Date.now() - lastStretchAt >= STRETCH_MS) {
-    await sendNotification("Пора немного размяться", "Сделайте небольшую паузу, смените положение и мягко разомнитесь.", "posture-stretch-reminder");
     lastStretchAt = Date.now();
+    await sendNotification("Пора немного размяться", "Сделайте небольшую паузу, смените положение и мягко разомнитесь.", "posture-stretch-reminder");
   }
 }
 function normalizeLabel(label) {
@@ -187,6 +187,7 @@ async function start() {
     badCount = 0;
     goodCount = 0;
     alertSent = false;
+    pendingPostureNotification = false;
     smoothedGood = null;
     smoothedBad = null;
     lastStretchAt = Date.now();
@@ -210,6 +211,7 @@ function stop() {
   stretchTimer = null;
   lastStretchAt = 0;
   alertSent = false;
+  pendingPostureNotification = false;
   smoothedGood = null;
   smoothedBad = null;
   if (webcam) { try { webcam.stop(); } catch (_) {} }
