@@ -4,6 +4,11 @@
 
 > Проект предназначен для учебных и демонстрационных целей. Это не медицинское устройство и не средство диагностики.
 
+## Скачать для Windows
+
+[**Скачать Posture Assistant 1.0.0 (.exe)**](https://github.com/MariaAnikeeva/posture-assistant/releases/download/v1.0.0/Setup.1.0.0.exe) · [Страница релиза и описание версии](https://github.com/MariaAnikeeva/posture-assistant/releases/tag/v1.0.0)
+
+
 ## Возможности
 
 - Запуск и остановка отслеживания с веб-камеры.
@@ -38,7 +43,7 @@
 
 ## Установка готового приложения
 
-Готовую версию для Windows можно распространять через раздел **Releases** этого репозитория (когда опубликован релиз). Скачайте установщик с расширением `.exe`, запустите его и следуйте инструкциям.
+Скачайте [установщик Posture Assistant 1.0.0 для Windows](https://github.com/MariaAnikeeva/posture-assistant/releases/download/v1.0.0/Setup.1.0.0.exe) или откройте [страницу релиза](https://github.com/MariaAnikeeva/posture-assistant/releases/tag/v1.0.0). Запустите скачанный файл `.exe` и следуйте инструкциям.
 
 Для тестовых сборок, которые ещё не опубликованы как релиз:
 
@@ -48,7 +53,7 @@
 4. Скачайте архив `posture-assistant-windows-installer`.
 5. Распакуйте архив и запустите находящийся внутри установщик `.exe`.
 
-Артефакты GitHub Actions временные и хранятся ограниченное время. Для постоянной раздачи конференционной версии следует использовать GitHub Releases.
+Артефакты GitHub Actions временные и хранятся ограниченное время. Для постоянной раздачи опубликованной версии используйте GitHub Releases.
 
 ## Запуск и сборка из исходного кода
 
@@ -94,7 +99,7 @@ posture-assistant/
 
 GitHub Actions запускает workflow **Build Windows installer** при изменениях в ветке `windows-desktop-app` или вручную через вкладку **Actions**. Workflow использует Windows runner, Node.js 24, устанавливает зависимости командой `npm ci`, запускает `npm run desktop:dist` и загружает созданный `.exe` как артефакт на 14 дней. Workflow не публикует релиз автоматически.
 
-Для постоянного распространения установщик следует прикрепить к GitHub Release.
+Опубликованный установщик доступен на странице [GitHub Release v1.0.0](https://github.com/MariaAnikeeva/posture-assistant/releases/tag/v1.0.0).
 
 ## История разработки
 
@@ -118,4 +123,4 @@ GitHub Actions запускает workflow **Build Windows installer** при и
 
 ## Совместимость и распространение
 
-Текущая конфигурация установщика предназначена для **Windows x64**. Для публикации постоянной версии создайте GitHub Release и приложите к нему собранный установщик. Артефакты GitHub Actions предназначены для проверки и автоматически удаляются по истечении срока хранения.
+Текущая конфигурация установщика предназначена для **Windows x64**. Постоянная версия опубликована в [GitHub Release v1.0.0](https://github.com/MariaAnikeeva/posture-assistant/releases/tag/v1.0.0). Артефакты GitHub Actions предназначены для проверки и автоматически удаляются по истечении срока хранения.
