@@ -39,7 +39,7 @@
         <button id="stop" class="button button-secondary" disabled>Остановить</button>
       </div>
       <p id="status" class="status-line" role="status" aria-live="polite">Модель ещё не загружена.</p>
-      <div class="privacy-note"><span class="privacy-icon">✓</span><span>Обработка выполняется в браузере. Видео не отправляется на сервер проекта.</span></div>
+      <div class="privacy-note"><span class="privacy-icon">✓</span><span>Обработка выполняется локально в приложении. Видео не отправляется на сервер проекта.</span></div>
     </section>
 
     <section class="panel results-panel" aria-labelledby="result-heading">
@@ -57,7 +57,7 @@
         <input id="threshold" type="range" min="50" max="95" step="5" value="70" aria-label="Порог уверенности">
         <div class="range-labels"><span>50% · мягче</span><span>95% · строже</span></div>
       </div>
-      <div id="warning" class="warning" hidden role="alert"><span class="warning-icon">!</span><div><strong>Проверьте положение тела</strong><p>Модель два раза подряд определила «Плохая осанка». Сделайте паузу и проверьте позу.</p></div></div>
+      <div id="warning" class="warning" hidden role="alert"><span class="warning-icon">!</span><div><strong>Проверьте положение тела</strong><p>Модель несколько раз подряд определила «Плохая осанка». Сделайте паузу и проверьте позу.</p></div></div>
     </section>
   </div>
 
@@ -83,7 +83,7 @@
   </section>
 
   <footer class="footer">
-    <div class="footer-note"><span class="footer-icon">i</span><div><strong>Приватность</strong><p>Кадры обрабатываются локально в вашем браузере (TensorFlow.js). Они не записываются, не сохраняются и не отправляются на сервер.</p></div></div>
+    <div class="footer-note"><span class="footer-icon">i</span><div><strong>Приватность</strong><p>Кадры обрабатываются локально на вашем компьютере (TensorFlow.js). Они не записываются, не сохраняются и не отправляются на сервер.</p></div></div>
     <div class="disclaimer"><strong>Важно знать</strong><p>Приложение не является медицинским инструментом, не диагностирует заболевания и не гарантирует правильную осанку. Результат зависит от качества изображения и данных, на которых обучалась модель. Используйте подсказки как повод проверить положение тела, а не как медицинское заключение.</p></div>
     <div class="footer-bottom"><span>Ассистент осанки</span><span>Учебный проект · Машинное обучение</span></div>
   </footer>
