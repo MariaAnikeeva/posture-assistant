@@ -52,31 +52,17 @@
 
 ## Запуск и сборка из исходного кода
 
-Требуются **Node.js 24** и npm. Для воспроизводимой установки используйте lock-файл:
+Требуются **Node.js 24** и npm. Основные команды:
 
-```bash
-npm ci
-```
+| Команда | Назначение |
+|---|---|
+| `npm ci` | Установка зависимостей строго по `package-lock.json` |
+| `npm run dev` | Запуск Vite для разработки интерфейса |
+| `npm run build` | Сборка веб-интерфейса в `dist/` |
+| `npm run desktop:dev` | Сборка интерфейса и запуск Electron |
+| `npm run desktop:dist` | Создание Windows x64 установщика NSIS в `release/` |
 
-Запуск веб-интерфейса для разработки:
-
-```bash
-npm run dev
-```
-
-Запуск настольного приложения:
-
-```bash
-npm run desktop:dev
-```
-
-Создание установщика Windows:
-
-```bash
-npm run desktop:dist
-```
-
-Готовый установщик появится в папке `release/`.
+После выполнения `npm run desktop:dist` установщик появится в папке `release/`.
 
 ## Структура проекта
 
@@ -90,6 +76,7 @@ posture-assistant/
 ├── favicon.svg                       # Иконка интерфейса (favicon)
 ├── vite.config.js                    # Конфигурация Vite
 ├── package.json                      # Зависимости, команды и настройки сборки
+├── package-lock.json                 # Зафиксированные версии зависимостей
 └── .github/workflows/build-windows.yml # Автоматическая сборка Windows
 ```
 
