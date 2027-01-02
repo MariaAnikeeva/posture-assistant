@@ -10,7 +10,7 @@ const SMOOTHING_ALPHA = 0.25;
 const $ = id => document.getElementById(id);
 const canvas = $("view"), ctx = canvas.getContext("2d");
 let model = null, webcam = null, running = false, raf = null;
-let badCount = 0, goodCount = 0, latest = null;
+let badCount = 0, goodCount = 0;
 let smoothedGood = null, smoothedBad = null;
 let alertSent = false, lastStretchAt = 0, stretchTimer = null;
 let currentNotification = null;
@@ -243,8 +243,6 @@ async function loop() {
 }
 
 function showPredictions(predictions) {
-  latest = predictions;
-
   const good = predictions.find(
     p => normalizeLabel(p.className) === normalizeLabel(GOOD)
   );
@@ -365,7 +363,9 @@ $("stop").addEventListener("click",stop);
 $("enableNotifications").addEventListener("click",enableNotifications);
 $("stretchToggle").addEventListener("change", () => {
   try { localStorage.setItem("posture-assistant-stretch-reminder", $("stretchToggle").checked ? "on" : "off"); } catch (_) {}
-  if ($( "stretchToggle" ).checked && running && !lastStretchAt) lastStretchAt = Date.now();
+  if (running) {
+    lastStretchAt = $("stretchToggle").checked ? Date.now() : 0;
+  }
 });
 try { $("stretchToggle").checked = localStorage.getItem("posture-assistant-stretch-reminder") !== "off"; } catch (_) {}
 updateNotificationUI();
